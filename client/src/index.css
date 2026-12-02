@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .font-pixel {
+    font-family: 'Silkscreen', monospace;
+  }
+}
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: #090D1F;
+    background-image:
+      radial-gradient(#38BDF8 1px, transparent 1px),
+      radial-gradient(#A855F7 1px, transparent 1px),
+      linear-gradient(180deg, #090D1F 0%, #101633 60%, #161438 100%);
+    background-size: 64px 64px, 96px 96px, 100% 100%;
+    background-position: 0 0, 32px 32px, 0 0;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Pixelify Sans', system-ui, sans-serif;
+    letter-spacing: 0.01em;
+  }
+}
+
+@layer components {
+  /* Tactile 16-bit RPG Panel */
+  .game-card {
+    @apply rounded-xl border-2 border-indigo-400/40 bg-cosmic-800/95 shadow-[4px_4px_0px_#040611];
+  }
+
+  .pixel-panel {
+    @apply rounded-xl border-2 border-slate-200/20 bg-cosmic-900 shadow-[4px_4px_0px_#03050F];
+  }
+
+  /* Chunky Arcade Pressable Buttons */
+  .game-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-cyan-200 bg-gradient-to-b from-cyan-400 to-blue-600 px-5 py-3 font-pixel text-xs sm:text-sm font-bold uppercase tracking-wide text-slate-950 shadow-[0_4px_0_#1e3a8a,4px_4px_0_#040611] transition-all hover:brightness-110 active:translate-y-[3px] active:shadow-[0_1px_0_#1e3a8a] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .game-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-indigo-300/60 bg-cosmic-900 px-5 py-3 font-pixel text-xs sm:text-sm font-bold uppercase tracking-wide text-cyan-200 shadow-[0_4px_0_#040611] transition-all hover:border-cyan-300 hover:bg-cosmic-700 active:translate-y-[3px] active:shadow-[0_1px_0_#040611] disabled:opacity-50;
+  }
+
+  .game-btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-amber-100 bg-gradient-to-b from-amber-300 to-orange-500 px-5 py-3 font-pixel text-xs sm:text-sm font-bold uppercase tracking-wide text-slate-950 shadow-[0_4px_0_#92400e,4px_4px_0_#040611] transition-all hover:brightness-110 active:translate-y-[3px] active:shadow-[0_1px_0_#92400e];
+  }
+
+  .pixel-tag {
+    @apply inline-flex items-center gap-1.5 rounded-md border border-current px-2.5 py-0.5 font-pixel text-[10px] uppercase tracking-wider;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
