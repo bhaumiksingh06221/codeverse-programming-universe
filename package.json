@@ -1,0 +1,12 @@
+{
+  "name": "codeverse",
+  "version": "1.1.0",
+  "private": true,
+  "description": "CODEVERSE – The World of Programming (16-bit Retro Pixel-RPG Learning Platform)",
+  "scripts": {
+    "test:server": "npm --prefix server test",
+    "build:server": "npm --prefix server run build",
+    "build:client": "npm --prefix client run build",
+    "build": "npm run build:server && npm run build:client"
+  }
+}
