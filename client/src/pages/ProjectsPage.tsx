@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FolderGit2, Search } from 'lucide-react';
 import { LoadingState } from '../components/ui/LoadingState';
+import { PageHeader } from '../components/ui/PageHeader';
 import { ProjectCard, type ProjectCardItem } from '../components/projects/ProjectCard';
 import { ProjectModal } from '../components/projects/ProjectModal';
 import { fetchProjects } from '../lib/communityApi';
@@ -35,15 +36,12 @@ export function ProjectsPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 space-y-8">
-      <div>
-        <span className="pixel-tag text-pink-300 mb-2">
-          <FolderGit2 className="w-3.5 h-3.5" /> PORTFOLIO QUESTS
-        </span>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">Guided Coding Projects</h1>
-        <p className="text-sm text-slate-300 mt-1 max-w-2xl">
-          Build real mini-apps step-by-step and launch them straight into the CODEVERSE Builds IDE.
-        </p>
-      </div>
+      <PageHeader
+        tag={<><FolderGit2 className="w-3.5 h-3.5" /> PORTFOLIO QUESTS</>}
+        title="Guided Coding Projects"
+        subtitle="Build real mini-apps step-by-step and launch them straight into the CODEVERSE Builds IDE."
+        tagColor="text-pink-300"
+      />
 
       {/* Filters */}
       <div className="flex flex-wrap items-center gap-3">
