@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Compass, Layers, Map, Sparkles } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Compass, Layers, Map, Search, Sparkles } from 'lucide-react';
 import { apiFetch } from '../lib/api';
 import type { Course } from '../lib/types';
 
@@ -16,6 +16,8 @@ const CATEGORIES = [
 export function WorldsPage() {
   const [courses, setCourses] = useState<Course[]>([]);
   const [selectedCategory, setSelectedCategory] = useState('All Worlds');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [sortBy, setSortBy] = useState<'order' | 'title' | 'difficulty'>('order');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -24,8 +26,23 @@ export function WorldsPage() {
       .finally(() => setLoading(false));
   }, []);
 
-  const filtered =
-    selectedCategory === 'All Worlds' ? courses : courses.filter((c) => c.category === selectedCategory);
+  const difficultyWeight: Record<string, number> = { Beginner: 1, Intermediate: 2, Advanced: 3 };
+  const filtered = courses
+    .filter((c) => (selectedCategory === 'All Worlds' ? true : c.category === selectedCategory))
+    .filter((c) => {
+      const q = searchQuery.trim().toLowerCase();
+      if (!q) return true;
+      return (
+        c.title.toLowerCase().includes(q) ||
+        c.world_name.toLowerCase().includes(q) ||
+        c.description.toLowerCase().includes(q)
+      );
+    })
+    .sort((a, b) => {
+      if (sortBy === 'title') return a.title.localeCompare(b.title);
+      if (sortBy === 'difficulty') return (difficultyWeight[a.difficulty] || 0) - (difficultyWeight[b.difficulty] || 0);
+      return a.order_index - b.order_index;
+    });
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 space-y-8">
@@ -66,7 +83,31 @@ export function WorldsPage() {
         </div>
       </div>
 
-      {/* Category Filter Pills */}
+      {/* Search, Sort & Category Filter Pills */}
+      <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        <div className="relative flex-1 max-w-md">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search worlds (e.g. Python, C, Rust, SQL)..."
+            aria-label="Search programming worlds"
+            className="w-full rounded-xl border-2 border-indigo-400/30 bg-cosmic-900 pl-10 pr-4 py-2 text-xs sm:text-sm text-white focus:border-cyan-400 focus:outline-none"
+          />
+        </div>
+        <select
+          value={sortBy}
+          onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
+          aria-label="Sort worlds"
+          className="rounded-xl border-2 border-indigo-400/30 bg-cosmic-900 px-3.5 py-2 font-pixel text-[10px] text-cyan-200 focus:border-cyan-400 focus:outline-none"
+        >
+          <option value="order">Sort: Recommended</option>
+          <option value="difficulty">Sort: Difficulty</option>
+          <option value="title">Sort: A to Z</option>
+        </select>
+      </div>
+
       <div className="flex flex-wrap gap-2">
         {CATEGORIES.map((cat) => (
           <button
