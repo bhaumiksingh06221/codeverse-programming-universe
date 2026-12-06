@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.3.0 — Guided Projects, Builds Studio, Community Hub & Live Preview
+- Added `projects` and `builds` SQLite tables, seed data, and `/api/community` CRUD/like endpoints.
+- Added grouped dropdown menus (`Learn`, `Practice`, `Community`) in `Navbar` and search/sort on `WorldsPage`.
+- Added sandboxed live HTML/CSS/JS `<iframe>` preview in `CodePlayground`.
+- Added `/projects`, `/builds`, `/community`, and `/pricing` pages with reusable cards and modals.
+
 ## v1.2.0 — Bundle Optimization, Error Handling & Documentation Polish
 - Added route-level `React.lazy` code splitting and Vite `manualChunks` configuration.
 - Added global `ErrorBoundary`, `NotFoundPage`, `LoadingState`, and `ErrorAlert` UI components.
