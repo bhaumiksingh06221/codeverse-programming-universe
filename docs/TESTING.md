@@ -17,3 +17,5 @@ npm test
 - `src/tests/buildsValidation.test.ts` — Zod validation tests for `/api/community/builds`.
 - `src/tests/projectsFilter.test.ts` — Project filtering and unique slug checks.
 - `src/tests/healthContract.test.ts` — Gamification rank threshold boundary tests.
+- `src/tests/sandboxLanguages.test.ts` — Multi-language sandbox fallback tests.
+- `src/tests/cLessonsObjectives.test.ts` — 15-section C lesson completeness tests.
