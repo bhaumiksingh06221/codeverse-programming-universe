@@ -4,6 +4,7 @@ import { apiFetch } from '../lib/api';
 import type { Achievement, PlayerLevel } from '../lib/types';
 import { useAuth } from '../contexts/AuthContext';
 import { AVATAR_OPTIONS, MascotBit } from '../components/illustrations/MascotBit';
+import { LoadingState } from '../components/ui/LoadingState';
 
 interface ProfileResponse {
   user: {
@@ -65,11 +66,7 @@ export function ProfilePage() {
   };
 
   if (loading || !data) {
-    return (
-      <div className="mx-auto max-w-5xl px-4 py-14 text-center font-display text-cyan-300 animate-pulse">
-        Loading Explorer Profile...
-      </div>
-    );
+    return <LoadingState label="LOADING EXPLORER PROFILE..." />;
   }
 
   const { user, stats, achievements, quizHistory } = data;
