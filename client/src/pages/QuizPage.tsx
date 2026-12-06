@@ -6,6 +6,7 @@ import { apiFetch } from '../lib/api';
 import { useAuth } from '../contexts/AuthContext';
 import type { Achievement } from '../lib/types';
 import { MascotBit } from '../components/illustrations/MascotBit';
+import { LoadingState } from '../components/ui/LoadingState';
 
 interface QuizQuestion {
   id: string;
@@ -95,11 +96,7 @@ export function QuizPage() {
   };
 
   if (loading) {
-    return (
-      <div className="mx-auto max-w-3xl px-4 py-16 text-center font-pixel text-sm text-cyan-300 animate-pulse">
-        PREPARING BATTLE ARENA...
-      </div>
-    );
+    return <LoadingState label="PREPARING BATTLE ARENA..." />;
   }
 
   if (!data) {
