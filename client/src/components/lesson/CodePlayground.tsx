@@ -171,23 +171,39 @@ export function CodePlayground({
         />
       </div>
 
-      <StdinPanel
-        open={stdinOpen}
-        stdin={stdin}
-        onToggle={() => setStdinOpen(!stdinOpen)}
-        onChange={setStdin}
-      />
+      {language === 'html' ? (
+        <div className="border-t-2 border-cyan-400/30 bg-cosmic-950 p-4 space-y-2">
+          <div className="font-pixel text-[10px] uppercase tracking-wider text-cyan-300">
+            Live Browser Preview (Sandboxed)
+          </div>
+          <iframe
+            title="Live HTML Preview"
+            sandbox="allow-scripts"
+            srcDoc={code}
+            className="w-full h-56 rounded-lg border-2 border-indigo-400/30 bg-white"
+          />
+        </div>
+      ) : (
+        <>
+          <StdinPanel
+            open={stdinOpen}
+            stdin={stdin}
+            onToggle={() => setStdinOpen(!stdinOpen)}
+            onChange={setStdin}
+          />
 
-      <OutputTerminal
-        output={output}
-        stderr={stderr}
-        notice={notice}
-        durationMs={durationMs}
-        exitCode={exitCode}
-        executionMode={executionMode}
-        testResults={testResults}
-        allTestsPassed={allTestsPassed}
-      />
+          <OutputTerminal
+            output={output}
+            stderr={stderr}
+            notice={notice}
+            durationMs={durationMs}
+            exitCode={exitCode}
+            executionMode={executionMode}
+            testResults={testResults}
+            allTestsPassed={allTestsPassed}
+          />
+        </>
+      )}
     </div>
   );
 }
