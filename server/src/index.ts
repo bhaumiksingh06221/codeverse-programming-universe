@@ -3,8 +3,9 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
-import { initDatabase } from './db/database.js';
+import { initDatabase, db } from './db/database.js';
 import { seedDatabase } from './db/seed.js';
+import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { authRouter } from './routes/auth.js';
 import { coursesRouter } from './routes/courses.js';
 import { quizzesRouter } from './routes/quizzes.js';
@@ -36,7 +37,14 @@ const apiLimiter = rateLimit({
 app.use('/api', apiLimiter);
 
 app.get('/api/health', (_req, res) => {
-  res.json({ status: 'ok', service: 'CODEVERSE API', timestamp: new Date().toISOString() });
+  const row = db.prepare('SELECT COUNT(*) as count FROM courses').get() as { count: number };
+  res.json({
+    status: 'ok',
+    service: 'CODEVERSE API',
+    database: 'connected',
+    coursesCount: row.count,
+    timestamp: new Date().toISOString(),
+  });
 });
 
 app.use('/api/auth', authRouter);
@@ -45,6 +53,9 @@ app.use('/api/quizzes', quizzesRouter);
 app.use('/api/gamification', gamificationRouter);
 app.use('/api/admin', adminRouter);
 app.use('/api/tools', toolsRouter);
+
+app.use('/api', notFoundHandler);
+app.use(errorHandler);
 
 app.listen(PORT, () => {
   console.log(`CODEVERSE server listening on http://localhost:${PORT}`);
