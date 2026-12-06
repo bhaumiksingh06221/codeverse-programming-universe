@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Compass, Flame, LayoutDashboard, LogOut, Menu, Shield, Trophy, User as UserIcon, X, Zap } from 'lucide-react';
+import { Code2, Compass, Flame, LayoutDashboard, LogOut, Menu, Shield, Trophy, User as UserIcon, X, Zap } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { CodeverseLogo } from '../illustrations/CodeverseLogo';
 import { MascotBit } from '../illustrations/MascotBit';
@@ -13,6 +13,7 @@ export function Navbar() {
 
   const navLinks = [
     { to: '/worlds', label: 'Worlds', icon: Compass },
+    { to: '/playground', label: 'Sandbox', icon: Code2 },
     ...(user ? [{ to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard }] : []),
     { to: '/leaderboard', label: 'Leaderboard', icon: Trophy },
     ...(user && (user.role === 'admin' || user.role === 'instructor')
