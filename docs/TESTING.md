@@ -1,0 +1,15 @@
+# Testing Guide
+
+## Automated Backend Tests
+Run all server test suites using Node's native test runner via `tsx`:
+```bash
+cd server
+npm test
+```
+
+## Covered Suites
+- `src/tests/sandboxRunner.test.ts` — Isolated JS VM, C loops, Python f-strings, and `expectedOutput` verification.
+- `src/tests/cRunnerEdgeCases.test.ts` — `scanf` stdin, float precision, and missing semicolon detection.
+- `src/tests/testEvaluator.test.ts` — Output normalization and multi-testcase evaluation.
+- `src/tests/gamification.test.ts` — 8-rank player level progression thresholds.
+- `src/tests/cLessonsSeed.test.ts` — Integrity check for all 15 C modules, 18 worlds, and 75 quiz questions.
