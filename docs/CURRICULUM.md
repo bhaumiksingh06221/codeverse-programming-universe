@@ -20,3 +20,11 @@
 | 16 | Database Programming | PL/SQL | PL/SQL World – The Database Engineering Realm | Portal Preview |
 | 17 | Data Science & Scientific Computing | R | R World – The Statistical Research Island | Portal Preview |
 | 18 | Data Science & Scientific Computing | Julia | Julia World – The Scientific Computing Universe | Portal Preview |
+
+## Guided Coding Projects (`/projects`)
+- Terminal Fortune Teller (`c`, Beginner)
+- Pixel Explorer Profile Card (`html`, Beginner)
+- 30-Day XP Streak Simulator (`c`, Intermediate)
+- RPG 20-Sided Dice Roller (`javascript`, Beginner)
+- Starship Warp Countdown (`python`, Beginner)
+- Interactive Clicker Counter (`html`, Intermediate)
