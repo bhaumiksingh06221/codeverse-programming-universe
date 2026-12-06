@@ -5,6 +5,7 @@ import { apiFetch } from '../lib/api';
 import type { Course } from '../lib/types';
 import { MascotBit } from '../components/illustrations/MascotBit';
 import { useAuth } from '../contexts/AuthContext';
+import { LoadingState } from '../components/ui/LoadingState';
 
 interface ModuleNode {
   id: string;
@@ -37,11 +38,7 @@ export function CourseMapPage() {
   }, [slug]);
 
   if (loading) {
-    return (
-      <div className="mx-auto max-w-4xl px-4 py-12 text-center text-cyan-300 font-pixel text-sm animate-pulse">
-        LOADING WORLD MAP...
-      </div>
-    );
+    return <LoadingState label="LOADING WORLD MAP..." />;
   }
 
   if (error || !course) {
