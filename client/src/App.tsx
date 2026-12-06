@@ -13,6 +13,7 @@ import { QuizPage } from './pages/QuizPage';
 import { LeaderboardPage } from './pages/LeaderboardPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { AdminPage } from './pages/AdminPage';
+import { PlaygroundPage } from './pages/PlaygroundPage';
 
 export function App() {
   return (
@@ -26,6 +27,7 @@ export function App() {
               <Route path="/auth" element={<AuthPage />} />
               <Route path="/worlds" element={<WorldsPage />} />
               <Route path="/worlds/:slug" element={<CourseMapPage />} />
+              <Route path="/playground" element={<PlaygroundPage />} />
               <Route path="/lessons/:lessonId" element={<LessonPage />} />
               <Route path="/leaderboard" element={<LeaderboardPage />} />
               <Route
