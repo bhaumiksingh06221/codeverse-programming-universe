@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { BarChart3, BookPlus, Check, Layers, Shield, Users } from 'lucide-react';
 import { apiFetch } from '../lib/api';
+import { LoadingState } from '../components/ui/LoadingState';
 
 interface AdminAnalytics {
   metrics: {
@@ -77,11 +78,7 @@ export function AdminPage() {
   };
 
   if (loading || !data) {
-    return (
-      <div className="mx-auto max-w-6xl px-4 py-14 text-center font-display text-cyan-300 animate-pulse">
-        Loading Admin Studio...
-      </div>
-    );
+    return <LoadingState label="LOADING ADMIN STUDIO..." />;
   }
 
   return (
