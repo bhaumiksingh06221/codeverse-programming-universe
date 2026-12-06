@@ -165,3 +165,28 @@ CREATE TABLE IF NOT EXISTS friendships (
   created_at TEXT NOT NULL,
   UNIQUE(user_id, friend_id)
 );
+
+CREATE TABLE IF NOT EXISTS projects (
+  id TEXT PRIMARY KEY,
+  slug TEXT NOT NULL UNIQUE,
+  title TEXT NOT NULL,
+  language TEXT NOT NULL,
+  difficulty TEXT NOT NULL CHECK (difficulty IN ('Beginner', 'Intermediate', 'Advanced')),
+  description TEXT NOT NULL,
+  xp_reward INTEGER NOT NULL DEFAULT 150,
+  steps_json TEXT NOT NULL,
+  starter_code TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS builds (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  language TEXT NOT NULL,
+  code TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  is_public INTEGER NOT NULL DEFAULT 1,
+  likes_count INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL
+);
