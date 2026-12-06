@@ -23,6 +23,7 @@ export function LanguageSelector({
         className="rounded-lg bg-cosmic-800 border-2 border-indigo-400/40 px-2.5 py-1 font-pixel text-[10px] text-white focus:border-cyan-300 focus:outline-none"
       >
         <option value="c">C</option>
+        <option value="html">HTML / CSS / JS (Live)</option>
         <option value="javascript">JavaScript</option>
         <option value="python">Python 3</option>
         <option value="cpp">C++</option>
