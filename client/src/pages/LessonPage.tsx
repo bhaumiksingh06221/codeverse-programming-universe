@@ -367,7 +367,69 @@ export function LessonPage() {
             <h2 className="font-display text-xl font-bold text-white">Concept Introduction</h2>
             <p className="text-sm sm:text-base text-slate-200 leading-relaxed">{lesson.concept_intro}</p>
           </div>
+          <div className="game-card p-6 space-y-3">
+            <h2 className="font-display text-xl font-bold text-white">Step-by-Step Breakdown</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {lesson.step_by_step.map((step, i) => (
+                <div key={i} className="rounded-lg bg-cosmic-900 border border-indigo-400/25 p-3.5">
+                  <div className="font-display font-bold text-sm text-cyan-300">
+                    {i + 1}. {step.title}
+                  </div>
+                  <p className="text-xs text-slate-300 mt-1">{step.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="game-card p-5 space-y-2">
+              <h2 className="font-display text-lg font-bold text-amber-300">Important Syntax</h2>
+              <pre className="rounded-lg bg-cosmic-950 p-3 font-mono text-xs text-cyan-200 overflow-x-auto">
+                {lesson.important_syntax}
+              </pre>
+            </div>
+            <div className="game-card p-5 space-y-2">
+              <h2 className="font-display text-lg font-bold text-emerald-300">Expected Output</h2>
+              <pre className="rounded-lg bg-cosmic-950 p-3 font-mono text-xs text-emerald-300 overflow-x-auto">
+                {lesson.expected_output}
+              </pre>
+            </div>
+          </div>
           <CodePlayground initialCode={lesson.code_example} defaultLanguage="c" expectedOutput={lesson.expected_output} />
+          <div className="game-card p-6 space-y-3">
+            <h2 className="font-display text-xl font-bold text-white">Line-by-Line Code Explanation</h2>
+            {lesson.line_by_line.map((item, idx) => (
+              <div key={idx} className="rounded-lg bg-cosmic-900 border border-indigo-400/20 p-3 space-y-1">
+                <code className="font-mono text-xs text-cyan-300 break-all">{item.line}</code>
+                <p className="text-xs text-slate-300">{item.explanation}</p>
+              </div>
+            ))}
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="game-card p-5 space-y-2">
+              <h2 className="font-display text-lg font-bold text-purple-300">Deep Dive &amp; Real-World Uses</h2>
+              <p className="text-sm text-slate-200 leading-relaxed">{lesson.deep_dive}</p>
+              <ul className="pt-1 space-y-1 text-xs text-slate-300">
+                {lesson.real_world_apps.map((app, i) => (
+                  <li key={i}>• {app}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="game-card p-5 space-y-2">
+              <h2 className="font-display text-lg font-bold text-rose-300">Common Mistakes &amp; Practice</h2>
+              {lesson.common_mistakes.map((m, i) => (
+                <div key={i} className="rounded-lg bg-cosmic-900 p-3 text-xs space-y-1">
+                  <div className="font-bold text-rose-300">Mistake: {m.mistake}</div>
+                  <div className="text-emerald-300">Fix: {m.fix}</div>
+                </div>
+              ))}
+              {lesson.practice_questions.map((pq, i) => (
+                <div key={i} className="rounded-lg bg-cosmic-900 p-3 text-xs space-y-1 border border-amber-400/25">
+                  <div className="font-semibold text-amber-200">{pq.question}</div>
+                  <div className="text-cyan-300">Hint: {pq.hint}</div>
+                </div>
+              ))}
+            </div>
+          </div>
           <AiTutorDrawer
             courseTitle={course.title}
             lessonTitle={lesson.title}
