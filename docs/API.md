@@ -28,5 +28,12 @@ Base URL: `http://localhost:4000/api`
 ## Sandbox & AI (`/api/tools`)
 - `GET /sandbox/languages`, `POST /sandbox/run`, `POST /ai/tutor`
 
+## Community, Projects & Builds (`/api/community`)
+- `GET /projects` — Filterable guided project tutorials (`language`, `difficulty`, `search`)
+- `GET /builds` — List public community builds and authenticated user builds
+- `POST /builds` — Save a new code build (Bearer JWT)
+- `POST /builds/:id/like` — Like a community build (Bearer JWT)
+- `DELETE /builds/:id` — Delete an owned build (Bearer JWT)
+
 ## Admin (`/api/admin`, requires `admin` or `instructor` role)
 - `GET /analytics`, `PATCH /courses/:courseId/publish`, `POST /modules`, `POST /lessons`
