@@ -22,6 +22,15 @@ npm run dev
 ```
 Open `http://localhost:5173`.
 
+### 3. Run Automated Tests
+```bash
+cd server
+npm test
+```
+
+### 4. Free Sandbox Arena
+Open `http://localhost:5173/playground` to test C, JavaScript, Python, and C++ with custom `stdin` and execution timing. See [docs/CODE_RUNNER.md](docs/CODE_RUNNER.md) for architecture details.
+
 ## Demo Accounts
 - **Student Explorer:** `explorer@codeverse.dev` / `Explorer123!`
 - **Admin / Instructor:** `admin@codeverse.dev` / `Admin123!`
