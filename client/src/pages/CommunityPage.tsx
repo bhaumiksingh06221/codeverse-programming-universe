@@ -6,6 +6,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { MascotBit } from '../components/illustrations/MascotBit';
 import { LoadingState } from '../components/ui/LoadingState';
 import { StreakBanner } from '../components/community/StreakBanner';
+import { PageHeader } from '../components/ui/PageHeader';
 
 export function CommunityPage() {
   const { user } = useAuth();
@@ -37,15 +38,12 @@ export function CommunityPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <span className="pixel-tag text-amber-300 mb-2">
-            <Users className="w-3.5 h-3.5" /> EXPLORER GUILD
-          </span>
-          <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">CODEVERSE Community</h1>
-          <p className="text-sm text-slate-300 mt-1">
-            Fork community builds, join the #30NitesOfCode streak quest, and climb the global leaderboard.
-          </p>
-        </div>
+        <PageHeader
+          tag={<><Users className="w-3.5 h-3.5" /> EXPLORER GUILD</>}
+          title="CODEVERSE Community"
+          subtitle="Fork community builds, join the #30NitesOfCode streak quest, and climb the global leaderboard."
+          tagColor="text-amber-300"
+        />
         <div className="flex gap-3">
           <Link to="/builds" className="game-btn-primary !text-xs">
             <Code2 className="w-4 h-4" /> Create a Build
