@@ -34,7 +34,7 @@ function formatPrintf(fmt: string, rawArgs: string[], vars: Record<string, strin
   let text = fmt.replace(/\\n/g, '\n').replace(/\\t/g, '\t').replace(/%%/g, '%');
   let argIdx = 0;
 
-  return text.replace(/%(\.\d+)?(?:zu|d|i|f|lf|c|s)/g, (_full, prec) => {
+  return text.replace(/%(\.\d+)?(?:zu|ld|lu|u|d|i|f|lf|c|s)/g, (_full, prec) => {
     const expr = rawArgs[argIdx++];
     if (!expr) return '?';
     const val = evalCExpr(expr, vars);
@@ -74,6 +74,21 @@ export function simulateCProgram(code: string, stdin = ''): SandboxResult {
       durationMs: Math.max(1, Math.round(performance.now() - start)),
       executionMode: 'educational-c-simulator',
     };
+  }
+
+  // Detect common missing semicolon on printf/return lines
+  const lines = code.split(/\r?\n/);
+  for (let idx = 0; idx < lines.length; idx++) {
+    const trimmed = lines[idx].trim();
+    if ((trimmed.startsWith('printf(') || trimmed.startsWith('return ')) && !trimmed.endsWith(';') && !trimmed.endsWith('{')) {
+      return {
+        stdout: '',
+        stderr: `Compilation error on line ${idx + 1}: expected ';' before end of statement`,
+        exitCode: 1,
+        durationMs: Math.max(1, Math.round(performance.now() - start)),
+        executionMode: 'educational-c-simulator',
+      };
+    }
   }
 
   const vars: Record<string, string | number> = {};
