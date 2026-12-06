@@ -10,3 +10,6 @@ Node.js + Express 5 + TypeScript REST API with `node:sqlite` (`DatabaseSync`) pe
 
 ## Environment Variables (`server/.env`)
 See `.env.example` for `PORT`, `JWT_SECRET`, `CLIENT_ORIGIN`, `PISTON_API_URL`, `GEMINI_API_KEY`, `SUPABASE_URL`, and `SUPABASE_ANON_KEY`.
+
+## Key Route Groups
+- `/api/auth`, `/api/courses`, `/api/quizzes`, `/api/gamification`, `/api/tools`, `/api/community`, `/api/admin`
