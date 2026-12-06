@@ -12,6 +12,7 @@ import { quizzesRouter } from './routes/quizzes.js';
 import { gamificationRouter } from './routes/gamification.js';
 import { adminRouter } from './routes/admin.js';
 import { toolsRouter } from './routes/tools.js';
+import { communityRouter } from './routes/community.js';
 
 initDatabase();
 seedDatabase();
@@ -53,6 +54,7 @@ app.use('/api/quizzes', quizzesRouter);
 app.use('/api/gamification', gamificationRouter);
 app.use('/api/admin', adminRouter);
 app.use('/api/tools', toolsRouter);
+app.use('/api/community', communityRouter);
 
 app.use('/api', notFoundHandler);
 app.use(errorHandler);
