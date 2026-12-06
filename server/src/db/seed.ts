@@ -2,10 +2,45 @@ import bcrypt from 'bcryptjs';
 import { db } from './database.js';
 import { COURSES_SEED, ACHIEVEMENTS_SEED } from './seedCourses.js';
 import { C_MODULES_AND_LESSONS } from './seedCLessons.js';
+import { PROJECTS_SEED, BUILDS_SEED } from './seedProjects.js';
+
+export function seedProjectsAndBuilds() {
+  const existingProjects = (db.prepare('SELECT COUNT(*) as c FROM projects').get() as { c: number }).c;
+  if (existingProjects > 0) return;
+
+  const now = new Date().toISOString();
+  const insertProject = db.prepare(
+    `INSERT INTO projects (id, slug, title, language, difficulty, description, xp_reward, steps_json, starter_code, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+  );
+  for (const p of PROJECTS_SEED) {
+    insertProject.run(
+      p.id,
+      p.slug,
+      p.title,
+      p.language,
+      p.difficulty,
+      p.description,
+      p.xp_reward,
+      JSON.stringify(p.steps),
+      p.starter_code,
+      now
+    );
+  }
+
+  const insertBuild = db.prepare(
+    `INSERT INTO builds (id, user_id, title, language, code, description, is_public, likes_count, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?)`
+  );
+  for (const b of BUILDS_SEED) {
+    insertBuild.run(b.id, b.user_id, b.title, b.language, b.code, b.description, b.likes_count, now);
+  }
+}
 
 export function seedDatabase() {
   const existingCourses = (db.prepare('SELECT COUNT(*) as c FROM courses').get() as { c: number }).c;
   if (existingCourses > 0) {
+    seedProjectsAndBuilds();
     return;
   }
 
@@ -177,6 +212,7 @@ export function seedDatabase() {
     );
 
     db.exec('COMMIT');
+    seedProjectsAndBuilds();
   } catch (err) {
     db.exec('ROLLBACK');
     throw err;
