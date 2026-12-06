@@ -4,6 +4,7 @@ import { apiFetch } from '../lib/api';
 import type { PlayerLevel } from '../lib/types';
 import { useAuth } from '../contexts/AuthContext';
 import { MascotBit } from '../components/illustrations/MascotBit';
+import { LoadingState } from '../components/ui/LoadingState';
 
 interface LeaderboardRow {
   rank: number;
@@ -108,7 +109,7 @@ export function LeaderboardPage() {
       {/* Table */}
       <div className="game-card overflow-hidden">
         {loading ? (
-          <div className="p-10 text-center text-cyan-300 animate-pulse font-display">Loading Rankings...</div>
+          <LoadingState label="LOADING RANKINGS..." />
         ) : rows.length === 0 ? (
           <div className="p-10 text-center text-slate-400 text-sm">No rankings available for this board yet.</div>
         ) : (
