@@ -1,5 +1,6 @@
 import { CheckCircle2, Crown, Rocket } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { PageHeader } from '../components/ui/PageHeader';
 
 export function PricingPage() {
   const plans = [
@@ -37,14 +38,13 @@ export function PricingPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 space-y-8">
-      <div className="text-center max-w-2xl mx-auto space-y-2">
-        <span className="pixel-tag text-amber-300">
-          <Crown className="w-3.5 h-3.5" /> ADVENTURE PASSES
-        </span>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">Choose Your Explorer Tier</h1>
-        <p className="text-sm text-slate-300">
-          Start free with the complete C World quest, sandbox IDE, and community builds.
-        </p>
+      <div className="text-center max-w-2xl mx-auto">
+        <PageHeader
+          tag={<><Crown className="w-3.5 h-3.5" /> ADVENTURE PASSES</>}
+          title="Choose Your Explorer Tier"
+          subtitle="Start free with the complete C World quest, sandbox IDE, and community builds."
+          tagColor="text-amber-300"
+        />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
