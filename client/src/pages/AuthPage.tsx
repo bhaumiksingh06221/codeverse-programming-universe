@@ -5,6 +5,7 @@ import { apiFetch } from '../lib/api';
 import type { User } from '../lib/types';
 import { useAuth } from '../contexts/AuthContext';
 import { AVATAR_OPTIONS, MascotBit } from '../components/illustrations/MascotBit';
+import { ErrorAlert } from '../components/ui/ErrorAlert';
 
 type AuthMode = 'login' | 'register' | 'forgot' | 'reset';
 
@@ -106,8 +107,8 @@ export function AuthPage() {
         </div>
 
         {error && (
-          <div className="mb-4 rounded-xl border border-rose-500/40 bg-rose-500/15 px-4 py-3 text-sm text-rose-200">
-            {error}
+          <div className="mb-4">
+            <ErrorAlert message={error} />
           </div>
         )}
         {message && (
