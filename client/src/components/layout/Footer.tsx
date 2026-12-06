@@ -16,8 +16,10 @@ export function Footer() {
             <h3 className="font-display text-sm font-bold uppercase tracking-wider text-cyan-300 mb-3">Explore</h3>
             <ul className="space-y-2 text-sm text-slate-400">
               <li><Link to="/worlds" className="hover:text-white transition">18 Programming Worlds</Link></li>
-              <li><Link to="/worlds/c-programming" className="hover:text-white transition">C World (Flagship)</Link></li>
-              <li><Link to="/leaderboard" className="hover:text-white transition">Global Leaderboard</Link></li>
+              <li><Link to="/projects" className="hover:text-white transition">Guided Projects</Link></li>
+              <li><Link to="/builds" className="hover:text-white transition">Builds Studio</Link></li>
+              <li><Link to="/community" className="hover:text-white transition">Community Hub</Link></li>
+              <li><Link to="/pricing" className="hover:text-white transition">Adventure Passes</Link></li>
             </ul>
           </div>
           <div>
