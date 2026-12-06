@@ -4,6 +4,8 @@ import { ArrowRight, BookOpen, CheckCircle2, Compass, Flame, Play, Sparkles, Tro
 import { apiFetch } from '../lib/api';
 import type { Achievement, Course, PlayerLevel } from '../lib/types';
 import { MascotBit } from '../components/illustrations/MascotBit';
+import { LoadingState } from '../components/ui/LoadingState';
+import { ErrorAlert } from '../components/ui/ErrorAlert';
 
 interface DashboardResponse {
   user: {
@@ -49,19 +51,13 @@ export function DashboardPage() {
   }, []);
 
   if (loading) {
-    return (
-      <div className="mx-auto max-w-7xl px-4 py-12">
-        <div className="game-card p-10 text-center text-cyan-300 animate-pulse font-display text-lg">
-          Loading your Command Center...
-        </div>
-      </div>
-    );
+    return <LoadingState label="LOADING COMMAND CENTER..." />;
   }
 
   if (error || !data) {
     return (
       <div className="mx-auto max-w-xl px-4 py-12">
-        <div className="game-card p-8 text-center text-rose-300">{error || 'Unable to load dashboard'}</div>
+        <ErrorAlert message={error || 'Unable to load dashboard'} />
       </div>
     );
   }
