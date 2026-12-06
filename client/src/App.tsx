@@ -18,6 +18,10 @@ const LeaderboardPage = lazy(() => import('./pages/LeaderboardPage').then((m) =>
 const ProfilePage = lazy(() => import('./pages/ProfilePage').then((m) => ({ default: m.ProfilePage })));
 const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })));
 const PlaygroundPage = lazy(() => import('./pages/PlaygroundPage').then((m) => ({ default: m.PlaygroundPage })));
+const ProjectsPage = lazy(() => import('./pages/ProjectsPage').then((m) => ({ default: m.ProjectsPage })));
+const BuildsPage = lazy(() => import('./pages/BuildsPage').then((m) => ({ default: m.BuildsPage })));
+const CommunityPage = lazy(() => import('./pages/CommunityPage').then((m) => ({ default: m.CommunityPage })));
+const PricingPage = lazy(() => import('./pages/PricingPage').then((m) => ({ default: m.PricingPage })));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
 
 export function App() {
@@ -35,6 +39,10 @@ export function App() {
                   <Route path="/worlds" element={<WorldsPage />} />
                   <Route path="/worlds/:slug" element={<CourseMapPage />} />
                   <Route path="/playground" element={<PlaygroundPage />} />
+                  <Route path="/projects" element={<ProjectsPage />} />
+                  <Route path="/builds" element={<BuildsPage />} />
+                  <Route path="/community" element={<CommunityPage />} />
+                  <Route path="/pricing" element={<PricingPage />} />
                   <Route path="/lessons/:lessonId" element={<LessonPage />} />
                   <Route path="/leaderboard" element={<LeaderboardPage />} />
                   <Route
