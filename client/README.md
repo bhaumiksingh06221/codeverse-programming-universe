@@ -10,3 +10,4 @@ React 19 + TypeScript + Vite + Tailwind CSS + Framer Motion + Monaco Editor.
 ## Features
 - Route-level `React.lazy` code splitting & manual vendor chunks (`react-vendor`, `motion-vendor`, `monaco-vendor`, `icons-vendor`)
 - Global `ErrorBoundary` and retro 404 recovery page
+- Grouped dropdown navigation (**Learn**, **Practice**, **Community**), Guided Projects (`/projects`), Builds Studio (`/builds`), Community Hub (`/community`), and Live HTML/CSS/JS preview iframe
