@@ -343,7 +343,7 @@ export function LessonPage() {
 
           {/* Right Pane: Sticky Interactive Monaco Editor + Terminal */}
           <div className="lg:col-span-6 lg:sticky lg:top-20 space-y-4">
-            <CodePlayground initialCode={lesson.code_example} defaultLanguage="c" />
+            <CodePlayground initialCode={lesson.code_example} defaultLanguage="c" expectedOutput={lesson.expected_output} />
           </div>
         </div>
       ) : (
@@ -367,7 +367,7 @@ export function LessonPage() {
             <h2 className="font-display text-xl font-bold text-white">Concept Introduction</h2>
             <p className="text-sm sm:text-base text-slate-200 leading-relaxed">{lesson.concept_intro}</p>
           </div>
-          <CodePlayground initialCode={lesson.code_example} defaultLanguage="c" />
+          <CodePlayground initialCode={lesson.code_example} defaultLanguage="c" expectedOutput={lesson.expected_output} />
           <AiTutorDrawer
             courseTitle={course.title}
             lessonTitle={lesson.title}
